@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_acme_clean_list" model="ir.ui.view">
+    <field name="name">acme.clean.list</field>
+    <field name="model">acme.clean</field>
+    <field name="arch" type="xml">
+      <list string="Clean">
+        <field name="name"/>
+      </list>
+    </field>
+  </record>
+</odoo>
