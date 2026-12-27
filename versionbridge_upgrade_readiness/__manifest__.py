@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "Upgrade Readiness Check by VersionBridge",
-    "version": "19.0.1.0.0",
+    "version": "17.0.1.0.0",
     "category": "Extra Tools",
     "summary": "List custom modules and count well-known upgrade-break patterns",
     "description": """

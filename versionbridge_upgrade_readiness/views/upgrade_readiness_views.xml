@@ -33,7 +33,7 @@
                         </group>
                     </group>
                     <field name="line_ids" nolabel="1">
-                        <list string="Custom modules" create="false" edit="false" delete="false">
+                        <tree string="Custom modules" create="false" edit="false" delete="false">
                             <field name="shortdesc"/>
                             <field name="module_name"/>
                             <field name="installed_version"/>
@@ -43,7 +43,7 @@
                             <field name="pattern_summary" optional="hide"/>
                             <field name="files_scanned" optional="hide"/>
                             <field name="module_path" optional="hide"/>
-                        </list>
+                        </tree>
                     </field>
                     <group string="What this scan counts">
                         <field name="pattern_help" nolabel="1"/>
@@ -61,14 +61,14 @@
         <field name="name">versionbridge.upgrade.readiness.line.list</field>
         <field name="model">versionbridge.upgrade.readiness.line</field>
         <field name="arch" type="xml">
-            <list string="Custom modules" create="false" edit="false" delete="false">
+            <tree string="Custom modules" create="false" edit="false" delete="false">
                 <field name="shortdesc"/>
                 <field name="module_name"/>
                 <field name="installed_version"/>
                 <field name="author"/>
                 <field name="hit_count"/>
                 <field name="risk_hint"/>
-            </list>
+            </tree>
         </field>
     </record>
 
