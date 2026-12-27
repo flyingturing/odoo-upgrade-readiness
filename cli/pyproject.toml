@@ -32,7 +32,7 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=7"]
+dev = ["pytest>=7,<9"]
 
 [project.urls]
 Homepage = "https://www.versionbridge.com"
