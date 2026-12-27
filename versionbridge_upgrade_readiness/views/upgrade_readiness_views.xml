@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_upgrade_readiness_form" model="ir.ui.view">
+        <field name="name">versionbridge.upgrade.readiness.form</field>
+        <field name="model">versionbridge.upgrade.readiness</field>
+        <field name="arch" type="xml">
+            <form string="Upgrade Readiness" create="false" edit="false" delete="false">
+                <header>
+                    <button name="action_refresh" type="object" string="Refresh scan" class="btn-primary"/>
+                    <button name="action_open_versionbridge" type="object" string="Open VersionBridge" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="status">
+                        <strong>Quick heuristic, not a full analysis.</strong>
+                        This report lists installed custom modules and counts a handful of
+                        well-known version-break patterns in their source on disk. It does
+                        not execute module code and makes no network calls.
+                    </div>
+                    <div class="alert alert-success" role="status">
+                        <strong>Get a full, verified upgrade analysis and auto-fixes with a free VersionBridge scan</strong>
+                        —
+                        <a href="https://www.versionbridge.com" target="_blank" rel="noopener noreferrer">https://www.versionbridge.com</a>
+                        . Scanning is free. Plans from EUR 49/month.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="odoo_version"/>
+                            <field name="custom_module_count"/>
+                        </group>
+                        <group>
+                            <field name="total_hits"/>
+                            <field name="high_risk_count"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" nolabel="1">
+                        <list string="Custom modules" create="false" edit="false" delete="false">
+                            <field name="shortdesc"/>
+                            <field name="module_name"/>
+                            <field name="installed_version"/>
+                            <field name="author"/>
+                            <field name="hit_count"/>
+                            <field name="risk_hint"/>
+                            <field name="pattern_summary" optional="hide"/>
+                            <field name="files_scanned" optional="hide"/>
+                            <field name="module_path" optional="hide"/>
+                        </list>
+                    </field>
+                    <group string="What this scan counts">
+                        <field name="pattern_help" nolabel="1"/>
+                    </group>
+                    <group string="About this scan">
+                        <field name="heuristic_note" nolabel="1"/>
+                        <field name="versionbridge_url" widget="url"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_upgrade_readiness_line_list" model="ir.ui.view">
+        <field name="name">versionbridge.upgrade.readiness.line.list</field>
+        <field name="model">versionbridge.upgrade.readiness.line</field>
+        <field name="arch" type="xml">
+            <list string="Custom modules" create="false" edit="false" delete="false">
+                <field name="shortdesc"/>
+                <field name="module_name"/>
+                <field name="installed_version"/>
+                <field name="author"/>
+                <field name="hit_count"/>
+                <field name="risk_hint"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_upgrade_readiness" model="ir.actions.act_window">
+        <field name="name">Upgrade Readiness</field>
+        <field name="res_model">versionbridge.upgrade.readiness</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No custom modules found
+            </p>
+            <p>
+                Installed modules that are not official Odoo modules will appear here
+                after the scan. This is a quick heuristic, not a full analysis.
+                Get a full, verified upgrade analysis and auto-fixes with a free
+                VersionBridge scan at https://www.versionbridge.com.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_upgrade_readiness_settings"
+              name="Upgrade Readiness"
+              parent="base.menu_administration"
+              action="action_upgrade_readiness"
+              sequence="90"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_upgrade_readiness_technical"
+              name="Upgrade Readiness"
+              parent="base.menu_custom"
+              action="action_upgrade_readiness"
+              sequence="4"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_upgrade_readiness_root"
+              name="Upgrade Readiness"
+              action="action_upgrade_readiness"
+              sequence="85"
+              groups="base.group_system"
+              web_icon="versionbridge_upgrade_readiness,static/description/icon.png"/>
+</odoo>
