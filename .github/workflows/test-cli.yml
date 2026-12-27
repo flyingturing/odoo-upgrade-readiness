@@ -1,0 +1,32 @@
+name: Test CLI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cli
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install test dependencies
+        run: python -m pip install -U pip pytest
+      - name: Run pytest
+        run: python -m pytest
+      - name: Confirm cli/ is not an Odoo module
+        working-directory: .
+        run: |
+          if find cli -name '__manifest__.py' -not -path 'cli/tests/fixtures/*' | grep -q .; then
+            echo "cli/ must not contain an Odoo __manifest__.py"
+            exit 1
+          fi
