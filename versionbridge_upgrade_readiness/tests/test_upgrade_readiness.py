@@ -2,8 +2,6 @@
 from odoo.exceptions import AccessError
 from odoo.tests.common import TransactionCase, tagged
 
-from odoo.addons.versionbridge_upgrade_readiness.models.scanner import VERSIONBRIDGE_URL
-
 
 @tagged("post_install", "-at_install")
 class TestUpgradeReadinessReport(TransactionCase):
@@ -13,9 +11,8 @@ class TestUpgradeReadinessReport(TransactionCase):
         # default_get is not used by create(); refresh fills the report.
         wizard.action_refresh()
         self.assertTrue(wizard.odoo_version)
-        self.assertEqual(wizard.versionbridge_url, VERSIONBRIDGE_URL)
         self.assertIn("heuristic", (wizard.heuristic_note or "").lower())
-        self.assertIn("versionbridge.com", wizard.heuristic_note or "")
+        self.assertNotIn("http", (wizard.heuristic_note or "").lower())
         technical_names = wizard.line_ids.mapped("module_name")
         self.assertNotIn("base", technical_names)
         self.assertIn("versionbridge_upgrade_readiness", technical_names)
