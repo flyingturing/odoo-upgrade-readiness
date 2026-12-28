@@ -3,7 +3,6 @@ from odoo import api, fields, models, release
 from odoo.modules.module import get_module_path
 
 from .scanner import (
-    VERSIONBRIDGE_URL,
     is_official_module,
     official_addon_roots,
     parse_series,
@@ -16,17 +15,13 @@ class VersionbridgeUpgradeReadiness(models.TransientModel):
     _name = "versionbridge.upgrade.readiness"
     _description = "Upgrade Readiness Check"
 
+    name = fields.Char(string="Name", default="Upgrade Readiness", readonly=True)
     odoo_version = fields.Char(string="Odoo series", readonly=True)
     custom_module_count = fields.Integer(string="Custom module count", readonly=True)
     total_hits = fields.Integer(string="Heuristic hits", readonly=True)
     high_risk_count = fields.Integer(string="High-risk modules", readonly=True)
     heuristic_note = fields.Text(string="About this scan", readonly=True)
     pattern_help = fields.Text(string="Patterns counted", readonly=True)
-    versionbridge_url = fields.Char(
-        string="VersionBridge",
-        default=VERSIONBRIDGE_URL,
-        readonly=True,
-    )
     line_ids = fields.One2many(
         "versionbridge.upgrade.readiness.line",
         "wizard_id",
@@ -84,6 +79,7 @@ class VersionbridgeUpgradeReadiness(models.TransientModel):
             }))
         help_lines = pattern_help_lines(series)
         return {
+            "name": "Upgrade Readiness",
             "odoo_version": series_label,
             "custom_module_count": len(lines),
             "total_hits": total_hits,
@@ -93,12 +89,9 @@ class VersionbridgeUpgradeReadiness(models.TransientModel):
                 "that are not official Odoo modules and counts a handful of "
                 "well-known version-break patterns in their source on disk. "
                 "It does not execute code, does not call the network, and is not "
-                "a full upgrade analysis. Get a full, verified upgrade analysis "
-                "and auto-fixes with a free VersionBridge scan at %s."
-                % VERSIONBRIDGE_URL
+                "a full upgrade analysis."
             ),
             "pattern_help": "\n".join("• %s" % line for line in help_lines),
-            "versionbridge_url": VERSIONBRIDGE_URL,
             "line_ids": lines,
         }
 
@@ -113,13 +106,6 @@ class VersionbridgeUpgradeReadiness(models.TransientModel):
             "res_id": self.id,
             "view_mode": "form",
             "target": "current",
-        }
-
-    def action_open_versionbridge(self):
-        return {
-            "type": "ir.actions.act_url",
-            "url": VERSIONBRIDGE_URL,
-            "target": "new",
         }
 
 
