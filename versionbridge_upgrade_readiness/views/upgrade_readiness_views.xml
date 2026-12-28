@@ -7,7 +7,6 @@
             <form string="Upgrade Readiness" create="false" edit="false" delete="false">
                 <header>
                     <button name="action_refresh" type="object" string="Refresh scan" class="btn-primary"/>
-                    <button name="action_open_versionbridge" type="object" string="Open VersionBridge" class="btn-secondary"/>
                 </header>
                 <sheet>
                     <div class="alert alert-info" role="status">
@@ -15,12 +14,6 @@
                         This report lists installed custom modules and counts a handful of
                         well-known version-break patterns in their source on disk. It does
                         not execute module code and makes no network calls.
-                    </div>
-                    <div class="alert alert-success" role="status">
-                        <strong>Get a full, verified upgrade analysis and auto-fixes with a free VersionBridge scan</strong>
-                        —
-                        <a href="https://www.versionbridge.com" target="_blank" rel="noopener noreferrer">https://www.versionbridge.com</a>
-                        . Scanning is free. Plans from EUR 49/month.
                     </div>
                     <group>
                         <group>
@@ -46,11 +39,10 @@
                         </list>
                     </field>
                     <group string="What this scan counts">
-                        <field name="pattern_help" nolabel="1"/>
+                        <field name="pattern_help" nolabel="1" colspan="2"/>
                     </group>
                     <group string="About this scan">
-                        <field name="heuristic_note" nolabel="1"/>
-                        <field name="versionbridge_url" widget="url"/>
+                        <field name="heuristic_note" nolabel="1" colspan="2"/>
                     </group>
                 </sheet>
             </form>
@@ -84,8 +76,6 @@
             <p>
                 Installed modules that are not official Odoo modules will appear here
                 after the scan. This is a quick heuristic, not a full analysis.
-                Get a full, verified upgrade analysis and auto-fixes with a free
-                VersionBridge scan at https://www.versionbridge.com.
             </p>
         </field>
     </record>

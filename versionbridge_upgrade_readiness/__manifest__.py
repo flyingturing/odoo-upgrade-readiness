@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 {
-    "name": "Upgrade Readiness Check by VersionBridge",
-    "version": "19.0.1.0.0",
+    "name": "Upgrade Readiness Check",
+    "version": "19.0.1.0.1",
     "category": "Extra Tools",
     "summary": "List custom modules and count well-known upgrade-break patterns",
     "description": """
-Upgrade Readiness Check by VersionBridge
-========================================
+Upgrade Readiness Check
+=======================
 
 A free, read-only report for Settings administrators. It lists every installed
 module that is not an official Odoo module and runs a lightweight static scan
@@ -17,9 +17,6 @@ and Python models. Hit counts are a quick heuristic, not a full analysis.
 
 This module makes no external network calls, does not phone home, and does
 not change your data.
-
-Get a full, verified upgrade analysis and auto-fixes with a free VersionBridge
-scan: https://www.versionbridge.com
     """,
     "author": "VersionBridge",
     "maintainer": "VersionBridge",

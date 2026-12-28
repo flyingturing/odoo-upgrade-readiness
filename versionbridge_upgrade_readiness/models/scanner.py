@@ -11,8 +11,6 @@ import os
 import re
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
-VERSIONBRIDGE_URL = "https://www.versionbridge.com"
-
 # Skip bulky or non-source trees. Views live in XML under the module root.
 SKIP_DIR_NAMES = frozenset({
     ".git",
