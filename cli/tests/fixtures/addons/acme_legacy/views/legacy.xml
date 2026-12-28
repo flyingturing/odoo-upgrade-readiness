@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_acme_legacy_tree" model="ir.ui.view">
+    <field name="name">acme.legacy.tree</field>
+    <field name="model">acme.legacy</field>
+    <field name="arch" type="xml">
+      <tree string="Legacy">
+        <field name="name" attrs="{'invisible': [('name', '=', False)]}"/>
+      </tree>
+    </field>
+    <field name="view_mode">tree,form</field>
+  </record>
+</odoo>

@@ -42,6 +42,17 @@ ssh://git@github.com/flyingturing/odoo-upgrade-readiness#18.0
 ssh://git@github.com/flyingturing/odoo-upgrade-readiness#19.0
 ```
 
+## Command-line tool
+
+A pip-installable CLI lives in [`cli/`](cli/) on `main` only, so the Odoo Apps branches (`17.0`, `18.0`, `19.0`) stay module-only.
+
+```bash
+pip install odoo-upgrade-readiness
+odoo-upgrade-readiness /path/to/custom_addons --target 19
+```
+
+It walks an addons folder, finds custom modules, and prints the same kind of heuristic hit counts and risk hints as the Odoo report. See [cli/README.md](cli/README.md) for install, usage, and example output.
+
 ## Honest limits
 
 - Pattern counts can include comments, strings, or unused files.
