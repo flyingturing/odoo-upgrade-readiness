@@ -51,6 +51,8 @@ pip install odoo-upgrade-readiness
 odoo-upgrade-readiness /path/to/custom_addons --target 19
 ```
 
+![odoo-upgrade-readiness CLI](docs/cli-preview.png)
+
 It walks an addons folder, finds custom modules, and prints the same kind of heuristic hit counts and risk hints as the Odoo report. See [cli/README.md](cli/README.md) for install, usage, and example output.
 
 ## Honest limits
